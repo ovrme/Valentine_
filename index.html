@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine? 💝</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fafafa;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+            transition: background 0.8s ease;
+        }
+
+        /* ===== MAIN SCENE ===== */
+        .scene {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            padding: 20px;
+            z-index: 10;
+            transition: opacity 0.6s ease;
+        }
+
+        .question {
+            font-size: clamp(24px, 5vw, 36px);
+            font-weight: 800;
+            color: #333;
+            text-align: center;
+        }
+
+        /* ===== BUTTONS ===== */
+        .buttons {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-yes {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 34px;
+            font-size: 20px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.35);
+            white-space: nowrap;
+        }
+
+        .btn-yes:hover {
+            filter: brightness(1.08);
+            transform: scale(1.04);
+        }
+
+        .btn-no {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 34px;
+            font-size: 16px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-no:hover {
+            filter: brightness(1.08);
+        }
+
+        /* ===== CAT GIF ===== */
+        .cat-gif-wrap {
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .cat-gif-wrap img {
+            width: 180px;
+            height: auto;
+            object-fit: contain;
+            transition: opacity 0.3s ease;
+        }
+
+        .cat-gif-wrap.wiggle {
+            animation: wiggle 0.5s ease;
+        }
+
+        @keyframes wiggle {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            20% {
+                transform: rotate(-8deg);
+            }
+
+            40% {
+                transform: rotate(8deg);
+            }
+
+            60% {
+                transform: rotate(-5deg);
+            }
+
+            80% {
+                transform: rotate(5deg);
+            }
+        }
+
+        /* ===== FINAL SCENE ===== */
+        .final-scene {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .final-scene.show {
+            display: flex;
+            animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .final-text {
+            font-size: clamp(26px, 5vw, 38px);
+            font-weight: 900;
+            color: #333;
+            text-align: center;
+        }
+
+        .hug-gif img {
+            width: clamp(220px, 50vw, 320px);
+            height: auto;
+            animation: hugBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes hugBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .final-hearts {
+            display: flex;
+            gap: 12px;
+            font-size: 28px;
+        }
+
+        .final-hearts span {
+            animation: heartPop 1.5s ease-in-out infinite;
+        }
+
+        .final-hearts span:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .final-hearts span:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes heartPop {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        /* ===== FALLING HEARTS RAIN ===== */
+        .rain-heart {
+            position: fixed;
+            top: -40px;
+            z-index: 0;
+            pointer-events: none;
+            animation: heartFall linear forwards;
+            font-size: 22px;
+        }
+
+        @keyframes heartFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== PINK BG FOR FINAL ===== */
+        body.final-bg {
+            background: linear-gradient(180deg, #ffe6ee, #fff0f5, #fce4ec);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== MAIN QUESTION SCENE ===== -->
+    <div class="scene" id="mainScene">
+        <h1 class="question">Will you be my Valentine?</h1>
+
+        <div class="buttons">
+            <button class="btn-yes" id="btnYes" onclick="sayYes()">Yes</button>
+            <button class="btn-no" id="btnNo" onclick="sayNo()">No</button>
+        </div>
+
+        <div class="cat-gif-wrap" id="catWrap">
+            <img id="catImg" src="https://media.tenor.com/W5ZK2V_qEbQAAAAj/moimoi.gif" alt="Cute cat">
+        </div>
+    </div>
+
+    <!-- ===== FINAL YES SCENE ===== -->
+    <div class="final-scene" id="finalScene">
+        <h1 class="final-text">Knew you would say yes!</h1>
+
+        <div class="final-hearts">
+            <span>❤️</span>
+            <span>💕</span>
+            <span>❤️</span>
+        </div>
+
+        <div class="hug-gif">
+            <img src="https://media.tenor.com/S1NBo8Ik52AAAAAj/bugcat-cat.gif" alt="Cats hugging">
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+
+        // No button text progression
+        const noTexts = [
+            "No",
+            "Are you sure?",
+            "Are you positive?",
+            "Pookie please...",
+            "Just think about it!",
+            "If you say no, I will be really sad...",
+            "I will be very sad...",
+            "I will be really really sad...",
+            "Ok fine, I will cry... 😢",
+            "Please... 🥺",
+            "I'm begging you 💔"
+        ];
+
+        // Yes button scale at each stage
+        const yesScales = [1, 1.4, 1.8, 2.3, 2.9, 3.6, 4.4, 5.5, 7, 9, 11];
+
+        // Cat GIF for each stage
+        const catGifs = [
+            "https://media.tenor.com/W5ZK2V_qEbQAAAAj/moimoi.gif",           // 0: happy
+            "https://media.tenor.com/W5ZK2V_qEbQAAAAj/moimoi.gif",           // 1: still happy
+            "https://media1.tenor.com/m/molY4aMW5uEAAAAd/thanhhuyen.gif",        // 2: sad
+            "https://media.tenor.com/Ly87GVX9qOIAAAAj/thanhhuyen.gif",        // 3: sad
+            "https://media.tenor.com/Ly87GVX9qOIAAAAj/thanhhuyen.gif",        // 4: sad
+            "https://media.tenor.com/El06fY2jpK4AAAAj/capoo-corner-cry.gif",       // 5: crying
+            "https://media.tenor.com/El06fY2jpK4AAAAj/capoo-corner-cry.gif",       // 6: crying
+            "https://media.tenor.com/El06fY2jpK4AAAAj/capoo-corner-cry.gif",       // 7: crying
+            "https://media.tenor.com/El06fY2jpK4AAAAj/capoo-corner-cry.gif",       // 8: crying
+            "https://media.tenor.com/El06fY2jpK4AAAAj/capoo-corner-cry.gif",       // 9: crying
+            "https://media.tenor.com/El06fY2jpK4AAAAj/capoo-corner-cry.gif",       // 10: crying
+        ];
+
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const catWrap = document.getElementById('catWrap');
+        const catImg = document.getElementById('catImg');
+
+        function sayNo() {
+            noCount++;
+            if (noCount >= noTexts.length) noCount = noTexts.length - 1;
+
+            // Update No button text
+            btnNo.textContent = noTexts[noCount];
+
+            // Grow Yes button
+            const scale = yesScales[Math.min(noCount, yesScales.length - 1)];
+            btnYes.style.fontSize = (20 * scale) + 'px';
+            btnYes.style.padding = `${12 * scale}px ${34 * scale}px`;
+
+            // Change cat GIF
+            const gifIndex = Math.min(noCount, catGifs.length - 1);
+            catImg.src = catGifs[gifIndex];
+
+            // Wiggle animation
+            catWrap.classList.remove('wiggle');
+            void catWrap.offsetWidth;
+            catWrap.classList.add('wiggle');
+        }
+
+        function sayYes() {
+            // Hide main, show final
+            document.getElementById('mainScene').style.display = 'none';
+            document.getElementById('finalScene').classList.add('show');
+            document.body.classList.add('final-bg');
+
+            // Start falling hearts
+            launchHearts();
+        }
+
+        function launchHearts() {
+            const hearts = ['❤️', '💕', '💖', '💗', '💝', '💘', '🩷'];
+            let count = 0;
+
+            const interval = setInterval(() => {
+                if (count > 60) { clearInterval(interval); return; }
+
+                const h = document.createElement('span');
+                h.className = 'rain-heart';
+                h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                h.style.left = Math.random() * 100 + '%';
+                h.style.fontSize = (Math.random() * 18 + 14) + 'px';
+                h.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                document.body.appendChild(h);
+
+                setTimeout(() => h.remove(), 7000);
+                count++;
+            }, 120);
+        }
+
+        // Preload all GIFs for smooth transitions
+        catGifs.forEach(url => { new Image().src = url; });
+        new Image().src = "https://media.tenor.com/S1NBo8Ik52AAAAAj/bugcat-cat.gif";
+    </script>
+
+</body>
+
+</html>
